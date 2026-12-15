@@ -1,0 +1,63 @@
+@import "tailwindcss";
+/* Approved design system (unlayered, so it takes precedence over Tailwind's base layer). */
+@import "../styles/kaachi.css";
+
+@theme inline {
+  --color-ivory: #f5f2eb;
+  --color-paper: #fbf9f4;
+  --color-navy: #2c3971;
+  --color-navy-deep: #212b57;
+  --color-bronze: #8a6a43;
+  --color-bronze-deep: #7a5c38;
+  --color-bronze-light: #c9a97c;
+  --color-brown: #5d4426;
+  --color-charcoal: #302b27;
+  --color-slate: #696b70;
+  --color-stone: #ded9cf;
+  --color-line: #cfc8ba;
+  --color-error: #a3362b;
+  --color-success: #2f6b4f;
+  --font-serif: var(--font-source-serif), Georgia, serif;
+  --font-sans: var(--font-jost), "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-dz: var(--font-jomolhari), serif;
+  --radius-card: 20px;
+}
+
+/* Site-level additions that the static design handled in its viewer */
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+a { color: #7a5c38; }
+a:hover { color: #5d4426; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.ek-hp { position: absolute !important; left: -10000px !important; width: 1px; height: 1px; overflow: hidden; }
+.ek-prose h2 { font-family: var(--serif); font-weight: 600; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.2; color: #2c3971; margin: 48px 0 16px; }
+.ek-prose h3 { font-family: var(--sans); font-weight: 600; font-size: 21px; color: #2c3971; margin: 32px 0 10px; }
+.ek-prose p { margin: 0 0 18px; }
+.ek-prose ul, .ek-prose ol { margin: 0 0 18px; padding-left: 1.3em; }
+.ek-prose li { margin: 6px 0; }
+.ek-prose blockquote { margin: 40px 0; padding: 28px 32px; background: #fbf9f4; border-top: 2px solid #8a6a43; font-family: var(--serif); font-size: 22px; line-height: 1.5; color: #2c3971; }
+.ek-prose img { border-radius: 20px; margin: 32px 0; height: auto; }
+
+/* Header breakpoints (design: full navigation ≥1180px, menu button below) */
+.ek-header-bar { height: 84px; transition: height .3s; }
+.ek-header[data-scrolled="true"] .ek-header-bar { height: 72px; }
+.ek-nav-desktop { display: flex; }
+.ek-nav-desktop-block { display: block; }
+.ek-nav-narrow { display: none; }
+.ek-logo-sm { display: none; }
+@media (max-width: 1179.98px) {
+  .ek-header-bar, .ek-header[data-scrolled="true"] .ek-header-bar { height: 64px; }
+  .ek-nav-desktop, .ek-nav-desktop-block { display: none !important; }
+  .ek-nav-narrow { display: flex; }
+  .ek-logo-md { display: none; }
+  .ek-logo-sm { display: inline-flex; }
+}
+
+/* Project hero: keep the Day/Evening toggle clear of the hero chips on narrow screens. */
+@media (max-width: 860px) {
+  .ek-phero .ek-toggle { top: 84px !important; }
+  .ek-phero-body--project { padding-top: 196px !important; }
+}
